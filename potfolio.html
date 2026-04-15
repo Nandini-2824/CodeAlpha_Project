@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Portfolio Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        
+        input,
+        button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+        }
+        
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #218838;
+        }
+        
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        th,
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        #total {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>📊 Stock Portfolio Tracker</h2>
+
+        <input type="text" id="stock" placeholder="Enter Stock (AAPL)">
+        <input type="number" id="quantity" placeholder="Enter Quantity">
+
+        <button onclick="addStock()">Add Stock</button>
+
+        <table id="portfolioTable">
+            <tr>
+                <th>Stock</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </table>
+
+        <p id="total">Total Investment: ₹0</p>
+    </div>
+
+    <script>
+        // Hardcoded stock prices
+        const stockPrices = {
+            AAPL: 180,
+            TSLA: 250,
+            GOOG: 2700,
+            AMZN: 3300,
+            MSFT: 300
+        };
+
+        let totalInvestment = 0;
+
+        function addStock() {
+            let stock = document.getElementById("stock").value.toUpperCase();
+            let quantity = parseInt(document.getElementById("quantity").value);
+
+            if (!stockPrices[stock]) {
+                alert("Stock not found!");
+                return;
+            }
+
+            if (!quantity || quantity <= 0) {
+                alert("Enter valid quantity!");
+                return;
+            }
+
+            let price = stockPrices[stock];
+            let total = price * quantity;
+
+            totalInvestment += total;
+
+            // Add row to table
+            let table = document.getElementById("portfolioTable");
+            let row = table.insertRow();
+
+            row.insertCell(0).innerText = stock;
+            row.insertCell(1).innerText = quantity;
+            row.insertCell(2).innerText = price;
+            row.insertCell(3).innerText = total;
+
+            // Update total
+            document.getElementById("total").innerText =
+                "Total Investment: ₹" + totalInvestment;
+
+            // Clear input fields
+            document.getElementById("stock").value = "";
+            document.getElementById("quantity").value = "";
+        }
+    </script>
+
+</body>
+
+</html>
